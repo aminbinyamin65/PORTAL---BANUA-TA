@@ -79,6 +79,33 @@ footer{background:#102e27;color:#d8e1d9}.footer-inner{max-width:1180px;margin:au
 .cms-news-card{border-top:1px solid var(--line);padding:14px 0}.cms-news-card:first-child{border-top:0}.cms-news-cover{display:block;width:100%;max-height:210px;object-fit:cover;border-radius:10px;margin:0 0 10px;background:#f1eee5}.cms-news-card h4{font:500 19px Georgia,serif;color:var(--forest);margin:5px 0 7px}.cms-news-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:6px 0}.cms-news-detail{margin-top:9px}.cms-news-detail summary{cursor:pointer;color:var(--green);font-size:11px;font-weight:800}.cms-news-body{white-space:pre-line;color:var(--muted);font-size:12px;line-height:1.8;margin-top:9px}.cms-news-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.cms-news-gallery img{width:100%;height:90px;object-fit:cover;border-radius:7px}
 .cms-public-empty{font-size:11px!important;color:var(--muted)!important;font-style:italic}
 \n
+
+/* STAGING BANUA’TA — Berita Kebudayaan selebar ruang Cerita Budaya */
+#ptlkCmsPublikasi{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#ptlkCmsPublikasi>.publication-card--news-wide{grid-column:1/-1;width:100%;min-width:0;padding:28px 30px;min-height:unset}
+#ptlkCmsPublikasi>.publication-card--news-wide>h3{font-size:30px;line-height:1.25;margin:8px 0 10px}
+#ptlkCmsPublikasi>.publication-card--news-wide>p{font-size:14px;max-width:1000px}
+#ptlkCmsBerita{width:100%;min-width:0}
+#ptlkCmsBerita .cms-news-card{display:block;width:100%;min-width:0;padding:28px 0;border-top:1px solid var(--line)}
+#ptlkCmsBerita .cms-news-card:first-child{border-top:0}
+#ptlkCmsBerita .cms-news-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:520px;object-fit:cover;border-radius:14px;margin:0 0 20px;background:#f1eee5}
+#ptlkCmsBerita .cms-news-card h4{font-size:27px;line-height:1.3;margin:2px 0 8px}
+#ptlkCmsBerita .cms-news-card p{font-size:15px;line-height:1.85}
+#ptlkCmsBerita .cms-news-meta{font-size:12px}
+#ptlkCmsBerita .cms-news-detail summary{font-size:14px;padding:9px 0}
+#ptlkCmsBerita .cms-news-body{font-size:15px;line-height:1.95;color:var(--ink)}
+#ptlkCmsBerita .cms-news-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+#ptlkCmsBerita .cms-news-gallery img{width:100%;height:210px;object-fit:cover;border-radius:12px;background:#f1eee5}
+@media(max-width:800px){
+ #ptlkCmsPublikasi{grid-template-columns:1fr}
+ #ptlkCmsPublikasi>.publication-card--news-wide{grid-column:1;padding:20px 16px}
+ #ptlkCmsPublikasi>.publication-card--news-wide>h3{font-size:25px}
+ #ptlkCmsBerita .cms-news-card{display:block;padding:20px 0}
+ #ptlkCmsBerita .cms-news-cover{width:100%;height:auto;aspect-ratio:16/9;max-height:320px;margin-bottom:14px}
+ #ptlkCmsBerita .cms-news-card h4{font-size:23px}
+ #ptlkCmsBerita .cms-news-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #ptlkCmsBerita .cms-news-gallery img{height:150px}
+}
 /* Peta Sebaran Kebudayaan BANUA'TA */
 .map-dashboard{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px;}
 .map-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px;}
@@ -139,6 +166,46 @@ footer{background:#102e27;color:#d8e1d9}.footer-inner{max-width:1180px;margin:au
 @media(max-width:600px){.opk-detail{padding:20px}.opk-detail-columns{grid-template-columns:1fr;gap:14px}.opk-detail h3{font-size:23px}.opk-detail-head{flex-direction:column}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+<style id="ptlk-news-gallery-responsive-final">
+/* Galeri foto berita: jumlah kolom mengikuti jumlah foto dan lebar ruang yang tersedia. */
+#ptlkCmsBerita .cms-news-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%, 360px),1fr));
+  gap:16px;
+  width:100%;
+  margin-top:24px;
+  align-items:stretch;
+}
+#ptlkCmsBerita .cms-news-gallery a{
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  border-radius:14px;
+  background:#f1eee5;
+}
+#ptlkCmsBerita .cms-news-gallery img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4 / 3;
+  object-fit:cover;
+  border-radius:14px;
+  transition:transform .25s ease;
+}
+#ptlkCmsBerita .cms-news-gallery a:hover img{transform:scale(1.025)}
+@media(max-width:760px){
+  #ptlkCmsBerita .cms-news-gallery{
+    grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px),1fr));
+    gap:10px;
+    margin-top:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #ptlkCmsBerita .cms-news-gallery img{transition:none}
+}
+</style>
+
 </head>
 <body>
 <div class="topline"></div>
@@ -315,7 +382,7 @@ footer{background:#102e27;color:#d8e1d9}.footer-inner{max-width:1180px;margin:au
     <article class="publication-card"><span class="pub-label">Agenda</span><h3>Agenda kegiatan kebudayaan</h3><p>Memuat agenda yang telah disetujui dan diterbitkan oleh pengelola PTLK.</p><div id="ptlkCmsAgenda"><p class="calendar-loading">Memuat agenda kegiatan…</p></div></article>
     <article class="publication-card"><span class="pub-label">Dokumentasi</span><h3>Galeri kegiatan dan warisan budaya</h3><p>Dokumentasi foto yang telah mendapat persetujuan publikasi.</p><div id="ptlkCmsGaleri"><p class="calendar-loading">Memuat galeri…</p></div></article>
     <article class="publication-card"><span class="pub-label">Informasi</span><h3>Pengumuman layanan PTLK</h3><p>Informasi layanan masyarakat yang diterbitkan oleh PTLK.</p><div id="ptlkCmsPengumuman"><p class="calendar-loading">Memuat pengumuman…</p></div></article>
-    <article class="publication-card"><span class="pub-label">Berita</span><h3>Berita Kebudayaan</h3><p>Artikel kegiatan dan perkembangan kebudayaan yang telah disetujui serta diterbitkan oleh PTLK.</p><div id="ptlkCmsBerita"><p class="calendar-loading">Memuat berita kebudayaan…</p></div></article>
+    <article class="publication-card publication-card--news-wide"><span class="pub-label">Berita</span><h3>Berita Kebudayaan</h3><p>Artikel kegiatan dan perkembangan kebudayaan yang telah disetujui serta diterbitkan oleh PTLK.</p><div id="ptlkCmsBerita"><p class="calendar-loading">Memuat berita kebudayaan…</p></div></article>
   </div>
 </section>
 <section id="bantuan" class="public-section help-section">
@@ -609,9 +676,9 @@ document.addEventListener('DOMContentLoaded',ptlkBanuataMuatKalender);
       const photos=beritaMedia.filter(m=>String(m.ID_BERITA||'')===id && mediaUrl(m)).sort((a,b)=>(Number(a.URUTAN)||0)-(Number(b.URUTAN)||0));
       const hero=safeUrl(b.FOTO_UTAMA_URL)|| (photos[0]?mediaUrl(photos[0]):'');
       const meta=[b.KATEGORI||'Berita Kebudayaan',b.TANGGAL_TERBIT?fmtDate(b.TANGGAL_TERBIT):(b.DITERBITKAN_PADA?fmtDate(b.DITERBITKAN_PADA):''),b.KABUPATEN_KOTA||''].filter(Boolean).join(' · ');
-      const gallery=photos.filter(m=>mediaUrl(m)!==hero).slice(0,5).map(m=>'<a href="'+esc(mediaUrl(m))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(mediaUrl(m))+'" alt="'+esc(m.KETERANGAN||b.JUDUL||'Dokumentasi berita')+'" onerror="this.hidden=true"></a>').join('');
+      const gallery=photos.filter(m=>mediaUrl(m)!==hero).map(m=>'<a href="'+esc(mediaUrl(m))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(mediaUrl(m))+'" alt="'+esc(m.KETERANGAN||b.JUDUL||'Dokumentasi berita')+'" onerror="this.hidden=true"></a>').join('');
       const body=b.ISI_BERITA?'<details class="cms-news-detail"><summary>Baca berita selengkapnya</summary><div class="cms-news-body">'+esc(b.ISI_BERITA)+'</div></details>':'';
-      const cover=hero?'<a href="'+esc(hero)+'" target="_blank" rel="noopener"><img class="cms-news-cover" loading="lazy" src="'+esc(hero)+'" alt="'+esc(b.JUDUL||'Foto berita')+'" onerror="this.hidden=true"></a>':'';
+      const cover=hero?'<a class="cms-news-cover-link" href="'+esc(hero)+'" target="_blank" rel="noopener"><img class="cms-news-cover" loading="lazy" src="'+esc(hero)+'" alt="'+esc(b.JUDUL||'Foto berita')+'" onerror="this.closest(\'a\').style.display=\'none\'"></a>':'';
       const extras=[b.LOKASI,b.PENYELENGGARA?'Penyelenggara: '+b.PENYELENGGARA:''].filter(Boolean).join(' · ');
       return '<article class="cms-news-card">'+cover+'<div class="cms-public-meta">'+esc(meta)+'</div><h4>'+esc(b.JUDUL||'Berita kebudayaan')+'</h4>'+(b.RINGKASAN?'<p>'+esc(b.RINGKASAN)+'</p>':'')+(extras?'<p>'+esc(extras)+'</p>':'')+body+(gallery?'<div class="cms-news-gallery">'+gallery+'</div>':'')+'</article>';
     }).join(''):'<p class="cms-public-empty">Belum ada berita yang diterbitkan.</p>');
