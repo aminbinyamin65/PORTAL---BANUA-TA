@@ -243,21 +243,20 @@ footer{background:#102e27;color:#d8e1d9}.footer-inner{max-width:1180px;margin:au
 }
 
 
-/* BANUA’TA slideshow: strip panorama tepat di bawah menu; foto utuh tanpa crop, sumber data Dashboard PTLK */
+/* BANUA’TA slideshow: foto rapat tanpa celah, mengikuti antrean dan urutan Dashboard PTLK */
 #banua-photo-motion{display:block;width:100%;margin:0;padding:0;background:#0d477b;overflow:hidden;position:relative;isolation:isolate}
 #banua-photo-motion .bpm-viewport{width:100%;height:clamp(150px,18vw,220px);overflow:hidden;background:#0d477b;position:relative}
-#banuaPhotoTrack{display:flex;width:max-content;height:100%;align-items:center;animation:ptlkGaleriJalan var(--ptlk-galeri-durasi,48s) linear infinite;will-change:transform}
+#banuaPhotoTrack{display:flex;width:max-content;height:100%;align-items:stretch;gap:0;margin:0;padding:0;animation:ptlkGaleriJalan var(--ptlk-galeri-durasi,48s) linear infinite;will-change:transform}
 #banua-photo-motion:hover #banuaPhotoTrack{animation-play-state:paused}
-#banua-photo-motion .ptlk-galeri-set{display:flex;align-items:center;flex:none;height:100%}
-#banua-photo-motion .ptlk-galeri-item{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:clamp(250px,30vw,410px);height:100%;padding:8px 12px;box-sizing:border-box;overflow:hidden;background:#0d477b}
-#banua-photo-motion .ptlk-galeri-foto{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#0d477b}
-#banua-photo-motion .ptlk-galeri-caption{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 8px;background:rgba(0,0,0,.42);border-radius:4px;color:#fff;font-size:11px;line-height:1.2;text-align:center;box-sizing:border-box;text-shadow:0 1px 3px rgba(0,0,0,.95);pointer-events:none}
+#banua-photo-motion .ptlk-galeri-set{display:flex;align-items:stretch;flex:none;height:100%;gap:0;margin:0;padding:0}
+#banua-photo-motion .ptlk-galeri-item{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 clamp(190px,22vw,310px);width:clamp(190px,22vw,310px);height:100%;margin:0;padding:0;box-sizing:border-box;overflow:hidden;background:#0d477b}
+#banua-photo-motion .ptlk-galeri-foto{display:block;width:100%;height:100%;margin:0;padding:0;object-fit:contain;object-position:center;background:#0d477b}
+#banua-photo-motion .ptlk-galeri-caption{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 8px;background:rgba(0,0,0,.42);border-radius:0;color:#fff;font-size:11px;line-height:1.2;text-align:center;box-sizing:border-box;text-shadow:0 1px 3px rgba(0,0,0,.95);pointer-events:none}
 #banua-photo-motion .ptlk-galeri-caption strong{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #banua-photo-motion .ptlk-galeri-caption span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:1;max-width:100%}
 #banua-photo-motion .bpm-empty{display:block;width:100%;padding:26px;text-align:center;color:#fff;font-size:13px}
-@media(max-width:640px){#banua-photo-motion .bpm-viewport{height:150px}#banua-photo-motion .ptlk-galeri-item{width:260px;padding:6px 8px}#banua-photo-motion .ptlk-galeri-caption{left:8px;right:8px;bottom:7px}}
+@media(max-width:640px){#banua-photo-motion .bpm-viewport{height:150px}#banua-photo-motion .ptlk-galeri-item{flex-basis:clamp(150px,42vw,230px);width:clamp(150px,42vw,230px)}#banua-photo-motion .ptlk-galeri-caption{bottom:6px}}
 @keyframes ptlkGaleriJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:640px){#banua-photo-motion{padding:0 14px;margin:22px auto 30px}#banua-photo-motion .ptlk-galeri-item{width:clamp(150px,42vw,230px);height:clamp(74px,21vw,112px)}}
 @media(prefers-reduced-motion:reduce){#banuaPhotoTrack{animation:none}}
 
 /* CMS Profil Kebudayaan dan Regulasi — konten publik dinamis */
@@ -543,6 +542,7 @@ footer{background:linear-gradient(120deg,#052f37,#064b50);border-top:6px solid #
 @media(max-width:600px){.assist-stats{grid-template-columns:1fr}.assist-yearly-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.assist-year-summary-stats{grid-template-columns:1fr}.assist-year-summary-stats>div{min-height:unset}.assist-year-total strong{font-size:20px}}
 </style>
 
+<!-- BANUATA_SLIDESHOW_TIGHT_PHOTOS: 2027-01-02-R7 -->
 </head>
 <body>
 <div class="topline"></div>
